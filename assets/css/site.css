@@ -654,3 +654,45 @@ a.contact-card:hover { border-color: var(--green-600); color: inherit; }
 .order-ways p a { overflow-wrap: anywhere; }
 .ow-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--green-900); color: #fff; display: grid; place-items: center; font-weight: 700; }
 @media (max-width: 640px) { .order-ways { padding: 20px 16px; } .notice { font-size: .88rem; } }
+
+/* ---------- Todd's photo */
+.person-photo { border-radius: 50%; object-fit: cover; aspect-ratio: 1; flex: none; }
+.aside-person { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.aside-person .person-photo { width: 76px; height: 76px; border: 3px solid var(--sand-500); }
+.aside-person p:not(.eyebrow) { margin-bottom: 0 !important; }
+.founder { display: flex; gap: 16px; align-items: center; margin: 0 0 1.1em; }
+.founder .person-photo { width: 84px; height: 84px; border: 3px solid var(--sand-400); box-shadow: var(--shadow-sm); }
+.founder p { margin: 0; }
+.split-media img[src*="todd-cunningham"] { object-position: 50% 40%; }
+
+/* ---------- site search */
+.search-btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px; border-radius: 999px; color: var(--ink-2); font: 600 .94rem/1.2 var(--body); text-decoration: none; border: 1px solid var(--line); background: #fff; }
+.search-btn svg { width: 19px; height: 19px; color: var(--green-700); }
+.search-btn:hover, .search-btn[aria-current] { color: var(--green-700); background: var(--green-100); border-color: var(--green-100); }
+.search-form { display: flex; gap: 10px; margin: 18px 0 14px; }
+.search-form input { flex: 1; min-width: 0; font: inherit; font-size: 1.08rem; padding: .8em 1.1em; border: 2px solid #c9cfc5; border-radius: 999px; background: #fff; color: var(--ink); }
+.search-form input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 4px var(--green-100); }
+.search-form .btn svg { width: 18px; height: 18px; }
+.search-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); }
+.chip-link { padding: .4em .95em; border: 1px solid var(--line); border-radius: 999px; background: var(--cream); color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.chip-link:hover { border-color: var(--green-600); color: var(--green-700); background: #fff; }
+.search-status { margin: 26px 0 10px; color: var(--ink-2); min-height: 1.6em; }
+.search-status .muted { color: var(--muted); font-size: .92em; }
+.search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.search-result a { display: block; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+.search-result a:hover, .search-result a:focus-visible { border-color: var(--green-500); box-shadow: var(--shadow-sm); }
+.sr-section { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sand-600); margin-bottom: 4px; }
+.sr-title { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 600; color: var(--green-900); line-height: 1.25; margin-bottom: 6px; }
+.sr-snip { display: block; color: var(--ink-2); font-size: .95rem; line-height: 1.55; }
+.search-results mark { background: var(--sand-100); color: inherit; box-shadow: inset 0 -2px 0 var(--sand-400); padding: 0 1px; border-radius: 2px; }
+.search-help { margin-top: 28px; padding: 16px 20px; border-radius: var(--radius); background: var(--cream); }
+.search-help p { margin: 0; }
+@media (max-width: 1180px) { .search-btn span { display: none; } .search-btn { padding: 10px; } }
+@media (max-width: 1020px) { .search-btn { margin-left: auto; width: 46px; height: 46px; justify-content: center; border-radius: 12px; } .nav-toggle { margin-left: 0; } .header-inner { gap: 12px; } }
+@media (max-width: 640px) { .search-form .btn span { display: none; } .search-form .btn { padding: .8em 1em; } .founder .person-photo { width: 68px; height: 68px; } }
+@media print { .search-btn { display: none; } }
+.contact-card--person { align-items: center; }
+.contact-card--person .person-photo { width: 72px; height: 72px; border: 3px solid var(--sand-500); }
+.cc-role { display: block; font-size: .88rem; color: var(--muted); }
+.cc-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; color: var(--green-700); }
+.cc-phone svg { width: 15px; height: 15px; }

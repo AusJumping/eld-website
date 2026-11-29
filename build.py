@@ -517,6 +517,7 @@ ICON = {
     'pin': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4.5A2.5 2.5 0 1012 11.5 2.5 2.5 0 0012 6.5z" fill="currentColor"/></svg>',
     'facebook': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.25-1.5 1.5-1.5h1.6V4.4A21 21 0 0014.3 4C12 4 10.5 5.4 10.5 7.9v2.6H8v3h2.5V21z" fill="currentColor"/></svg>',
     'instagram': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1016.7 12 4.7 4.7 0 0012 7.3zm0 7.7a3 3 0 113-3 3 3 0 01-3 3zm6-7.9a1.1 1.1 0 11-1.1-1.1A1.1 1.1 0 0118 7.1zM21 7.4a5.4 5.4 0 00-1.5-3.9A5.4 5.4 0 0015.6 2C14 2 10 2 8.4 2a5.4 5.4 0 00-3.9 1.5A5.4 5.4 0 003 7.4C2.9 9 2.9 15 3 16.6a5.4 5.4 0 001.5 3.9A5.4 5.4 0 008.4 22c1.6.1 5.6.1 7.2 0a5.4 5.4 0 003.9-1.5 5.4 5.4 0 001.5-3.9c.1-1.6.1-7.6 0-9.2zM19 18.4a3 3 0 01-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 015 18.4c-.5-1.2-.4-4-.4-5.4s-.1-4.1.4-5.3A3 3 0 016.7 6c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0119 7.7c.5 1.2.4 4 .4 5.3s.1 4.2-.4 5.4z" fill="currentColor"/></svg>',
+    'search': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 015.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z" fill="currentColor"/></svg>',
     'check': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.4z" fill="currentColor"/></svg>',
 }
 
@@ -624,10 +625,11 @@ def header(current):
 <a class="brand" href="/" aria-label="Equestrian Land Developments – home"><img src="/assets/img/eld-logo.png" width="692" height="308" alt="Equestrian Land Developments Pty Ltd – ELD, Est. 2000"></a>
 <nav class="primary-nav" id="primary-nav" aria-label="Main">{nav}
 <div class="nav-mobile-extra"><a class="btn btn-primary" href="/arena-construct/eld-construction-quotation-process/">Book a consultation</a><a class="btn btn-outline" href="tel:{pi}">Call {pd}</a></div></nav>
+<a class="search-btn" href="/search/" aria-label="Search the website"{sc}>{isr}<span>Search</span></a>
 <a class="btn btn-primary header-cta" href="/arena-construct/eld-construction-quotation-process/">Book a consultation</a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span></button>
 </div></header>'''.format(pi=C['phone_intl'], pd=C['phone_display'], em=C['email'], fb=C['social']['facebook'], ig=C['social']['instagram'],
-                          ip=ICON['phone'], im=ICON['mail'], ifb=ICON['facebook'], iig=ICON['instagram'], nav=render_nav(current))
+                          ip=ICON['phone'], im=ICON['mail'], ifb=ICON['facebook'], isr=ICON['search'], sc=' aria-current="page"' if current == '/search/' else '', iig=ICON['instagram'], nav=render_nav(current))
 
 
 def footer():
@@ -674,10 +676,10 @@ def aside(page):
         sect = '<div class="aside-card"><h2>{}</h2><ul class="aside-links">{}</ul></div>'.format(esc(heading), ''.join(
             '<li><a href="{}"{}>{}</a></li>'.format(c['url'], ' aria-current="page"' if c['url'] == url else '', esc(c['title'])) for c in links))
     return '''<aside class="page-aside">
-<div class="aside-card aside-contact"><p class="eyebrow">Talk to ELD</p><h2>{who}</h2><p>Founder &amp; Director</p>
+<div class="aside-card aside-contact"><div class="aside-person">{photo}<div><p class="eyebrow">Talk to ELD</p><h2>{who}</h2><p>Founder &amp; Director</p></div></div>
 <a class="aside-line" href="tel:{pi}">{ip} {pd}</a><a class="aside-line" href="mailto:{em}">{im} Email us</a>
 <a class="btn btn-primary btn-block" href="/arena-construct/eld-construction-quotation-process/">Book a consultation</a></div>
-{sect}</aside>'''.format(who=esc(C['contact_name']), pi=C['phone_intl'], pd=C['phone_display'], em=C['email'], ip=ICON['phone'], im=ICON['mail'], sect=sect)
+{sect}</aside>'''.format(photo=img('todd-cunningham-face', 'Todd Cunningham', '84px', 'person-photo'), who=esc(C['contact_name']), pi=C['phone_intl'], pd=C['phone_display'], em=C['email'], ip=ICON['phone'], im=ICON['mail'], sect=sect)
 
 
 def page_hero(page, crumb_html, small=False):
@@ -716,7 +718,7 @@ def todd_ld():
             'description': ('Founder of Equestrian Land Developments (est. 2000). Grew up on a property with spelling stables for over 120 horses; '
                             'son of Master Farrier Claye Cunningham; background in earthmoving and construction including international '
                             'underwater excavation and road building. Equitana Australia educator.'),
-            'knowsAbout': ['Equestrian arena construction', 'Earthworks', 'Horse property layout']}
+            'image': img_url('todd-cunningham'), 'knowsAbout': ['Equestrian arena construction', 'Earthworks', 'Horse property layout']}
 
 
 def website_ld():
@@ -760,6 +762,7 @@ def video_ld(ctx, date):
 # ---------------------------------------------------------------- page shell
 CSS_V = hashlib.md5(open(os.path.join(ROOT, 'assets', 'css', 'site.css'), 'rb').read()).hexdigest()[:8]
 JS_V = hashlib.md5(open(os.path.join(ROOT, 'assets', 'js', 'site.js'), 'rb').read()).hexdigest()[:8]
+SEARCH_V = hashlib.md5(open(os.path.join(ROOT, 'assets', 'js', 'search.js'), 'rb').read()).hexdigest()[:8]
 CHAT = C.get('chat', {})
 CHAT_V = hashlib.md5(open(os.path.join(ROOT, 'assets', 'js', 'chat.js'), 'rb').read()).hexdigest()[:8] if CHAT.get('enabled') else ''
 
@@ -875,14 +878,14 @@ def render_page(page):
         a = C['postal']
         body = '''{hero}<div class="container section contact-grid">
 <div class="contact-cards">
-<a class="contact-card" href="tel:{pi}"><span class="ci">{ip}</span><span><small>Contact</small><strong>{who}</strong><span>{pd}</span></span></a>
+<a class="contact-card contact-card--person" href="tel:{pi}">{todd}<span><small>Contact</small><strong>{who}</strong><span class="cc-role">Founder &amp; Director</span><span class="cc-phone">{ip} {pd}</span></span></a>
 <a class="contact-card" href="mailto:{em}"><span class="ci">{im}</span><span><small>Enquiries</small><strong>{em}</strong></span></a>
 <div class="contact-card"><span class="ci">{ipin}</span><span><small>Postal</small><strong>{l1}, {loc}, {reg}. {pc}, {country}</strong></span></div>
 <div class="contact-card"><span class="ci">{ifb}</span><span><small>Weekly project updates</small><strong><a href="{fb}" target="_blank" rel="noopener">Facebook</a> · <a href="{ig}" target="_blank" rel="noopener">Instagram</a></strong></span></div>
 </div>
 <div class="prose">{content}{form}</div></div>'''.format(
             hero=hero, pi=C['phone_intl'], ip=ICON['phone'], who=esc(C['contact_name']), pd=C['phone_display'], em=C['email'], im=ICON['mail'],
-            ipin=ICON['pin'], l1=a['line1'], loc=a['locality'], reg=a['region'], pc=a['postcode'], country=a['country'],
+            ipin=ICON['pin'], todd=img('todd-cunningham-face', 'Todd Cunningham', '72px', 'person-photo'), l1=a['line1'], loc=a['locality'], reg=a['region'], pc=a['postcode'], country=a['country'],
             ifb=ICON['facebook'], fb=C['social']['facebook'], ig=C['social']['instagram'], content=content, form=form)
     elif layout == 'shop':
         feats = ''.join('<li>{}{}</li>'.format(ICON['check'], esc(t)) for t in
@@ -1080,7 +1083,7 @@ def render_home():
     <p class="eyebrow">About ELD</p>
     <h2>Born from a simple request. Built one arena a week, for over 25 years.</h2>
     <p>Equestrian Land Developments was born when a family friend needed a custom-built equestrian arena. From that first project the <strong>ELD Spec. Arena</strong> was created, and in 2000 Equestrian Land Developments Pty Ltd was officially established.</p>
-    <p>Founder &amp; Director <strong>Todd Cunningham</strong> grew up on a property with spelling stables for over 120 horses and spent his career in earthmoving and construction – combining horse knowledge with precision earthworks on every project.</p>
+    <div class="founder">{todd}<p>Founder &amp; Director <strong>Todd Cunningham</strong> grew up on a property with spelling stables for over 120 horses and spent his career in earthmoving and construction – combining horse knowledge with precision earthworks on every project.</p></div>
     <a class="text-link" href="/experience-quality/">Read our story <span aria-hidden="true">→</span></a>
   </div>
   <div class="intro-media">{intro_img}<div class="intro-badge"><strong>2000</strong><span>Year ELD was established</span></div></div>
@@ -1149,7 +1152,7 @@ def render_home():
 
 <div class="container section-bottom">{cta}</div>
 '''.format(hero_img=img('hero-arena-corinda', 'Sand riding arena with post-and-rail fencing built by Equestrian Land Developments', '100vw', eager=True),
-           tag=esc(C['tagline']), intro_img=img('arena-boonah-showgrounds-qld', 'Arena constructed by ELD at Boonah Showgrounds, QLD', '(min-width: 900px) 45vw, 100vw'),
+           tag=esc(C['tagline']), todd=img('todd-cunningham-face', 'Todd Cunningham, Founder & Director', '96px', 'person-photo'), intro_img=img('arena-boonah-showgrounds-qld', 'Arena constructed by ELD at Boonah Showgrounds, QLD', '(min-width: 900px) 45vw, 100vw'),
            svc=svc, ck=ICON['check'], spec=SPEC_SVG, eco_img=img('trees-planting', '', '100vw'),
            pills=''.join('<a href="{}"><span>{}</span><strong>{}</strong></a>'.format(p['url'], esc(p['size'].replace(' metre', 'm')), money(p['price']).replace('.00', '')) for p in PRODUCTS),
            logos=logos, news=news, faqs=faqs, cta=cta_band())
@@ -1162,6 +1165,71 @@ def render_home():
 def render_simple(url, title, body_html, noindex=True, desc=''):
     page = {'url': url, 'title': title, 'description': desc, 'parent': '/'}
     write(url, shell(page, '<div class="container section narrow prose">{}</div>'.format(body_html), [org_ld(), website_ld()], 'layout-simple', noindex=noindex))
+
+
+# ---------------------------------------------------------------- site search
+def plain_text(doc):
+    """Markdown (as written for /index.md) -> plain words for the search index."""
+    lines = doc.split('\n')
+    if lines and lines[0].startswith('# '):   # drop the title / lead / source header write_md adds
+        lines = lines[1:]
+    lines = [l for l in lines if not l.startswith('> ') and not l.startswith('Source: ') and not l.startswith('Photos:')]
+    t = '\n'.join(lines)
+    t = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', t)                 # images
+    t = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', t)              # links -> their text
+    t = re.sub(r'https?://\S+', ' ', t)
+    t = re.sub(r'^\s*(#{1,6}|[-*]|\d+\.)\s+', '', t, flags=re.M)   # headings, bullets
+    t = re.sub(r'[*_`>|]+', '', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def section_of(url):
+    if url.startswith('/news/'):
+        return 'News'
+    if url.startswith('/shop/') or url in [p['url'] for p in PRODUCTS]:
+        return 'Arena Shop'
+    for n in NAV:
+        if contains(n, url):
+            return n['title']
+    return ''
+
+
+def write_search_index(all_urls):
+    docs = []
+    for u in all_urls:
+        p = BY_URL.get(u)
+        if u == '/':
+            p = {'title': 'Home – Equestrian Land Developments', 'description': C['tagline'], 'body': ''}
+        if not p or u not in MARKDOWN:
+            continue
+        heads = re.findall(r'^#{2,3} (.+)$', MARKDOWN[u], flags=re.M)
+        docs.append({'u': u, 't': p.get('nav_title') or p['title'], 'd': p.get('lead') or p.get('description') or '',
+                     's': section_of(u), 'h': ' · '.join(strip_tags(h) for h in heads), 'x': plain_text(MARKDOWN[u])[:8000]})
+    data = json.dumps(docs, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(OUT, 'assets', 'search-index.json'), 'w', encoding='utf-8') as f:
+        f.write(data)
+    return hashlib.md5(data.encode('utf-8')).hexdigest()[:8]
+
+
+def render_search(index_v):
+    chips = [('Arena construction', 'arena construction'), ('Arena surfaces', 'sand surface'), ('Spread-a-Bar', 'spread-a-bar'),
+             ('Maintenance', 'maintenance'), ('Prices', 'price'), ('Drainage', 'drainage')]
+    body = '''<p class="eyebrow">Search</p><h1>Search the website</h1>
+<form class="search-form" action="/search/" method="get" role="search">
+<label class="sr-only" for="search-q">Search the website</label>
+<input id="search-q" type="search" name="q" placeholder="e.g. arena surface, drainage, Spread-a-Bar" autocomplete="off" enterkeyhint="search" spellcheck="false">
+<button class="btn btn-primary" type="submit">{icon}<span>Search</span></button>
+</form>
+<div class="search-try"><span>Popular:</span>{chips}</div>
+<p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+<ol class="search-results" id="search-results"></ol>
+<div class="search-help" id="search-help" hidden><p>Can't find what you're looking for? {name} is happy to help – call <a href="tel:{pi}">{pd}</a> or email <a href="mailto:{em}">{em}</a>.</p></div>
+<noscript><p>Search needs JavaScript turned on. You can also browse the menu above, or call {name} on <a href="tel:{pi}">{pd}</a>.</p></noscript>
+<script>window.ELD_SEARCH = "/assets/search-index.json?v={iv}";</script>
+<script src="/assets/js/search.js?v={sv}" defer></script>'''.format(
+        icon=ICON['search'], chips=''.join('<a class="chip-link" href="/search/?q={}">{}</a>'.format(q.replace(' ', '+'), esc(t)) for t, q in chips),
+        name=esc(C['contact_name']), pi=C['phone_intl'], pd=C['phone_display'], em=C['email'], iv=index_v, sv=SEARCH_V)
+    render_simple('/search/', 'Search', body, noindex=True, desc='Search the Equestrian Land Developments website.')
 
 
 # ---------------------------------------------------------------- AI / SEO files
@@ -1348,13 +1416,15 @@ def main():
 <p>If you have any questions about your order or delivery, please contact {} on <a href="tel:{}">{}</a> or email <a href="mailto:{}">{}</a>.</p>
 <p><a class="btn btn-primary" href="/">Back to home</a></p>'''.format(esc(C['contact_name']), C['phone_intl'], C['phone_display'], C['email'], C['email']))
     render_simple('/404/', 'Page not found', '''<p class="eyebrow">404</p><h1>Sorry, we couldn't find that page</h1>
-<p>The page may have moved when our website was updated. Try one of these:</p>
+<p>The page may have moved when our website was updated. Try searching, or one of the links below:</p>
+<form class="search-form" action="/search/" method="get" role="search"><label class="sr-only" for="nf-q">Search the website</label><input id="nf-q" type="search" name="q" placeholder="Search the website" enterkeyhint="search"><button class="btn btn-primary" type="submit">Search</button></form>
 <ul><li><a href="/arena-construct/">Arena construction</a></li><li><a href="/maintenance-surface-products/">Arena maintenance</a></li>
 <li><a href="/shop/">Arena shop</a></li><li><a href="/news/">Latest news</a></li><li><a href="/contact-us/">Contact us</a></li></ul>''')
     shutil.move(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html'))
     shutil.rmtree(os.path.join(OUT, '404'))
     all_urls = ['/'] + [p['url'] for p in PAGES if p['url'] != '/'] + [p['url'] for p in PRODUCTS] + ['/news/'] + [p['url'] for p in POSTS]
     write_ai_files(all_urls)
+    render_search(write_search_index(all_urls))
     write_chat_kb()
     write_redirects()
     write_version()

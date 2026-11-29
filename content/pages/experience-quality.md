@@ -27,7 +27,7 @@ Since then, ELD has built, on average, one arena per week for over 25 years, bec
 ::: spec-diagram
 :::
 
-::: split arena-under-construction | Arena construction by ELD
+::: split todd-cunningham | Todd Cunningham, Founder & Director of ELD, at the QSEC indoor arena, Caboolture
 ### Meet Todd Cunningham – Founder & Director
 
 Todd Cunningham, our founder, has spent his life immersed in the world of horses. Growing up on a property with spelling stables accommodating over 120 horses, Todd gained an in-depth understanding of horse health, safety, and optimal property layout. His father, Master Farrier Claye Cunningham, instilled a passion for equine care, while Todd's career in earthmoving and construction – including international experience in underwater excavation and road building – equipped him with unique expertise to combine horse knowledge with precision earthworks.
